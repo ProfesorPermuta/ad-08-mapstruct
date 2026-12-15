@@ -1,0 +1,28 @@
+### Entidad -> DTO (nombre capitalizado, fecha dd/MM/yyyy, sin password)
+GET http://localhost:8080/api/users/1
+
+### DTO -> Entidad (el servidor pone active=true y createdAt)
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "fullName": "luis pérez", "email": "luis@mail.com", "birthDate": "02/03/1990",
+  "role": "USER", "city": "Sevilla", "street": "Sierpes 5" }
+
+### PUT: copia todo el DTO sobre la entidad existente
+PUT http://localhost:8080/api/users/1
+Content-Type: application/json
+
+{ "fullName": "ana López", "email": "ana.lopez@mail.com", "birthDate": "10/05/1995",
+  "role": "ADMIN", "city": "Bilbao", "street": "Gran Vía 2" }
+
+### PATCH: solo cambia lo que se envía (los null se ignoran)
+PATCH http://localhost:8080/api/users/1
+Content-Type: application/json
+
+{ "city": "Valencia" }
+
+### La entidad conserva el password
+GET http://localhost:8080/api/users/1/tiene-password
+
+### Listado
+GET http://localhost:8080/api/users
