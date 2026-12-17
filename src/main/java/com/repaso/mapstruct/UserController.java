@@ -1,11 +1,14 @@
 package com.repaso.mapstruct;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 @RestController
 @RequestMapping("/api/users")
@@ -51,7 +54,8 @@ public class UserController {
 
     @ExceptionHandler(NoSuchElementException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public Map<String, String> notFound(NoSuchElementException ex) {
-        return Map.of("error", ex.getMessage());
+    public ErrorResponse notFound(NoSuchElementException ex, HttpServletRequest req) {
+        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), HttpStatus.NOT_FOUND.getReasonPhrase(),
+                ex.getMessage(), req.getRequestURI(), LocalDateTime.now());
     }
 }
